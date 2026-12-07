@@ -63,3 +63,6 @@ take down
 $ docker container stop 736ab83847bb
 $ docker container rm 736ab83847bb
 ```
+
+
+Note that to use docker-compose it seems like we need to use things on docker hub. 2.03 we had to publish the example frontend and backends with their own Dockerfiles and then tie together with docker-compose
