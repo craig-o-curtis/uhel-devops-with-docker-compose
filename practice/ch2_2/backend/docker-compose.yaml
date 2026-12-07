@@ -1,0 +1,6 @@
+services:
+  backend:
+    image: test-backend
+    environment:
+      - VARIABLE=VALUE
+      - VARIABLE2=VALUE2

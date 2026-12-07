@@ -50,3 +50,16 @@ docker compose logs
 # list all services and current status
 docker compose ps
 ```
+
+
+<!-- Check pid of running container -->
+```bash
+docker container run -d -p 8000:8000 jwilder/whoami
+  # 736ab83847bb12dddd8b09969433f3a02d64d5b0be48f7a5c59a594e3a6a3541
+```
+
+take down
+```bash
+$ docker container stop 736ab83847bb
+$ docker container rm 736ab83847bb
+```
