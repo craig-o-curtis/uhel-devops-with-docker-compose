@@ -372,6 +372,16 @@ Here's the db setup:
 
 ### Fixup
 
+Had to change the request origin of backend and republish for the redis redirect
+
+`REQUEST_ORIGIN=http://localhost:8000`
 
 
 ### Close ports
+
+
+Portmapping `docker run -p 8000:80 ...` 
+
+We need a port scanner `networkstatic/nmap` to ensure no extra ports on host
+
+Run `docker run -it --rm --network host nmap localhost` for this
