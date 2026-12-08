@@ -361,6 +361,9 @@ Here's the db setup:
 ...
   nginx:
     image: nginx
+    depends_on:
+      - frontend
+      - backend
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
