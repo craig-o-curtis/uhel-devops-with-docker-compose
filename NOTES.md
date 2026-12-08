@@ -341,11 +341,28 @@ Here's the db setup:
     image: postgres:18-alpine
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - 5432:5432
     volumes:
       - ./database:/var/lib/postgresql
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DATABASE: postgres
+```
+
+### Reverse Proxy
+
+- add nginx as a reverse proxy
+- We need the nginx.conf file
+- on volumes, `:ro` is readonly
+
+
+```yaml
+...
+  nginx:
+    image: nginx
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+     - 8000:80
 ```
