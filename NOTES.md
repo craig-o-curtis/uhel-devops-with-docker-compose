@@ -369,3 +369,9 @@ Here's the db setup:
     ports:
      - 8000:80
 ```
+
+### Fixup
+
+
+
+### Close ports
