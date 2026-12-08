@@ -330,3 +330,22 @@ Apps:
 - Redmine localhost:8080
 
 
+### Blind mount
+
+- pg uses a volume by default, butwe should define one
+
+Here's the db setup:
+
+```yaml
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DATABASE: postgres
+```
