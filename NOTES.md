@@ -66,3 +66,12 @@ $ docker container rm 736ab83847bb
 
 
 Note that to use docker-compose it seems like we need to use things on docker hub. 2.03 we had to publish the example frontend and backends with their own Dockerfiles and then tie together with docker-compose
+
+
+
+## 3.2 Docke rnetworking
+
+- Connecting services - like server and db
+- Docker Compose automatically creates and joins both containers into a network with DNS
+- ex `webapp` and `webapp-helper`
+- 
