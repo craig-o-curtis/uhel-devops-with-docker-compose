@@ -1,4 +1,6 @@
-# DevOps with Docker Compose
+# Personal study notes: DevOps with Docker Compose
+
+These are reference notes, not exercise answers. Exercise submissions are in their numbered directories (for example, `2_11/README.md`).
 
 ```bash
 docker compose [-f <arg>...] [options] [COMMAND] [ARGS...]
@@ -385,3 +387,9 @@ Portmapping `docker run -p 8000:80 ...`
 We need a port scanner `networkstatic/nmap` to ensure no extra ports on host
 
 Run `docker run -it --rm --network host nmap localhost` for this
+
+
+## Dev Containers
+
+See node dev environment in practice/ch3_4
+Rebuild new envt with `docker compose up --build`
