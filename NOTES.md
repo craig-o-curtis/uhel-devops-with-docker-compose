@@ -198,7 +198,135 @@ Nginx Proxy to serve up static pages
 ```
 
 
+## Volumes in action
 
+Project:
 
+- Redmine - a pm app
+- Postgres
+- Adminer - a GUI for db admin
+
+PG setup
+
+- `restart: always` - stopped container is stopped after reboot
+- `restart: unless-stopped` - keeps container running
+
+```yaml
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+    container_name: db_redmine
+```
+
+Creates anon volume automatically
+
+```bash
+docker container inspect db_redmine | grep -A 5 Mounts
+docker volume ls
+```
+
+Full
+```yaml
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+    container_name: db_redmine
+    volumes:
+      - database:/var/lib/postgresql
+
+volumes:
+  database:
+```
+
+Remove volumes with `docker volume prune`
+
+Full guy
+
+```yaml
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+    container_name: db_redmine
+    volumes:
+      - database:/var/lib/postgresql
+  redmine:
+    image: redmine:6.1
+    environment:
+      - REDMINE_DB_POSTGRES=db
+      - REDMINE_DB_PASSWORD=example
+    ports:
+      - 9999:3000
+    depends_on:
+      - db
+    volumes:
+      - files:/usr/src/redmine/files
+
+volumes:
+  database:
+  files:
+```
+
+Use psql to interact within container
+
+```bash
+docker container exec -it db_redmine psql -U postgres
+```
+
+Make backups with pg_dump
+
+```bash
+docker container exec db_redmine pg_dump -U postgres > redmine.dump
+```
+
+Add Adminer for DB GUI
+
+```yaml
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+    container_name: db_redmine
+    volumes:
+      - database:/var/lib/postgresql
+  redmine:
+    image: redmine:6.1
+    environment:
+      - REDMINE_DB_POSTGRES=db
+      - REDMINE_DB_PASSWORD=example
+    ports:
+      - 9999:3000
+    depends_on:
+      - db
+    volumes:
+      - files:/usr/src/redmine/files
+  
+  adminer:
+    image: adminer:5
+    restart: always
+    environment:
+      - ADMINER_DESIGN=galkaev
+    ports:
+      - 8083:8080
+
+volumes:
+  database:
+  files:
+```
+
+Apps:
+
+- Adminer localhost:8083
+- Redmine localhost:8080
 
 

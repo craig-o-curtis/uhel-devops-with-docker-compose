@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+    container_name: db_redmine
+    volumes:
+      - database:/var/lib/postgresql
+  redmine:
+    image: redmine:6.1
+    environment:
+      - REDMINE_DB_POSTGRES=db
+      - REDMINE_DB_PASSWORD=example
+    ports:
+      - 9999:3000
+    depends_on:
+      - db
+    volumes:
+      - files:/usr/src/redmine/files
+  
+  adminer:
+    image: adminer:5
+    restart: always
+    environment:
+      - ADMINER_DESIGN=galkaev
+      - ADMINER_DEFAULT_SERVER=database_server
+    ports:
+      - 8083:8080
+
+volumes:
+  database:
+  files:
