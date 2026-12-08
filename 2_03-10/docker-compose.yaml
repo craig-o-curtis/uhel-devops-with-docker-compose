@@ -1,12 +1,8 @@
 services:
   frontend:
     image: craigocurtis/example-frontend
-    ports:
-      - 5001:5001
   backend:
     image: craigocurtis/example-backend
-    ports:
-      - "8080:8080"
     environment:
       - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=redis
@@ -21,8 +17,6 @@ services:
   db:
     image: postgres:18-alpine
     restart: unless-stopped
-    ports:
-      - 5432:5432
     volumes:
       - ./database:/var/lib/postgresql
     environment:
